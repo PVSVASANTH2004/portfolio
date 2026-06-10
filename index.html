@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vasanth Ponukumati | Software Engineer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#FFD60A;
+    --pink:#FF5DA2;
+    --blue:#4D7CFE;
+    --green:#39FF88;
+    --ink:#0E0E0E;
+  }
+  *{font-family:'Space Grotesk',sans-serif;}
+  .display{font-family:'Archivo Black',sans-serif;}
+  body{background:#FAFAF7; color:var(--ink);}
+  .brutal-border{border:3px solid var(--ink);}
+  .brutal-shadow{box-shadow:8px 8px 0px var(--ink);}
+  .brutal-shadow-sm{box-shadow:5px 5px 0px var(--ink);}
+  .brutal-card{transition:transform .15s ease, box-shadow .15s ease;}
+  .brutal-card:hover{transform:translate(-4px,-4px); box-shadow:12px 12px 0px var(--ink);}
+  .nav-link{position:relative;}
+  .nav-link::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:3px;background:var(--ink);transition:width .2s ease;}
+  .nav-link:hover::after{width:100%;}
+  .marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .tag{border:2px solid var(--ink); border-radius:999px; padding:4px 14px; font-weight:600; font-size:.85rem; display:inline-block;}
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1; transform:translateY(0);}
+  .blob{border-radius:42% 58% 65% 35% / 45% 45% 55% 55%;}
+  .profile-photo{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:125%;
+    height:125%;
+    max-width:none;
+    object-fit:cover;
+    object-position:center center;
+    transform:translate(-50%,-50%) scale(0.82);
+    transform-origin:center center;
+  }
+  ::selection{background:var(--ink); color:var(--yellow);}
+  .cursor-dot{position:fixed; width:18px; height:18px; border:3px solid var(--ink); border-radius:50%; pointer-events:none; transform:translate(-50%,-50%); z-index:9999; transition:width .15s, height .15s, background .15s; mix-blend-mode:difference;}
+  @media (max-width:768px){.cursor-dot{display:none;}}
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<div class="cursor-dot" id="cursor"></div>
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-[#FAFAF7]/90 backdrop-blur border-b-[3px] border-black">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="#home" class="display text-xl">VP<span style="color:var(--pink)">.</span></a>
+    <div class="hidden md:flex gap-8 font-semibold text-sm uppercase tracking-wide">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#education" class="nav-link">Education</a>
+      <a href="#github" class="nav-link">GitHub</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <a href="#contact" class="brutal-border brutal-shadow-sm bg-[var(--yellow)] px-4 py-2 font-bold text-sm hidden md:inline-block">Let's Talk</a>
+    <button id="menuBtn" class="md:hidden brutal-border px-3 py-1 font-bold">☰</button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden flex-col gap-4 px-6 pb-4 font-semibold uppercase text-sm">
+    <a href="#about" class="block py-1">About</a>
+    <a href="#skills" class="block py-1">Skills</a>
+    <a href="#experience" class="block py-1">Experience</a>
+    <a href="#projects" class="block py-1">Projects</a>
+    <a href="#education" class="block py-1">Education</a>
+    <a href="#github" class="block py-1">GitHub</a>
+    <a href="#contact" class="block py-1">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="max-w-6xl mx-auto px-6 pt-36 pb-20 grid md:grid-cols-2 gap-10 items-center">
+  <div>
+    <span class="tag bg-[var(--green)]">● Available for opportunities</span>
+    <h1 class="display text-5xl md:text-7xl leading-[1.05] mt-6">
+      Hi, I'm <span style="color:var(--pink)">Vasanth</span>.<br/>
+      I build <span class="underline decoration-[var(--blue)] decoration-8 underline-offset-4">software</span> &amp; AI&nbsp;tools.
+    </h1>
+    <p class="mt-6 text-lg max-w-md">
+      Entry-level Software Engineer specializing in Python, React &amp; Firebase —
+      building REST APIs, automation pipelines, and GenAI-powered web apps.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="#projects" class="brutal-border brutal-shadow bg-[var(--ink)] text-white px-6 py-3 font-bold brutal-card">View My Work</a>
+      <a href="#contact" class="brutal-border brutal-shadow bg-white px-6 py-3 font-bold brutal-card">Get In Touch</a>
+    </div>
+    <div class="mt-10 flex gap-4">
+      <a href="https://www.linkedin.com/in/vasanth-ponukumati-702238275" target="_blank" class="brutal-border brutal-shadow-sm w-12 h-12 flex items-center justify-center bg-[var(--blue)] font-bold brutal-card">in</a>
+      <a href="https://github.com/PVSVASANTH2004" target="_blank" class="brutal-border brutal-shadow-sm w-12 h-12 flex items-center justify-center bg-white font-bold brutal-card">GH</a>
+      <a href="mailto:ponukumativasanth@gmail.com" class="brutal-border brutal-shadow-sm w-12 h-12 flex items-center justify-center bg-[var(--yellow)] font-bold brutal-card">@</a>
+    </div>
+  </div>
+  <div class="relative flex justify-center">
+    <div class="blob brutal-border relative w-72 h-72 md:w-96 md:h-96 bg-[var(--yellow)] brutal-shadow overflow-hidden">
+      <img src="profile.jpeg" alt="Vasanth Ponukumati" class="profile-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <div style="display:none" class="absolute inset-0 w-full h-full items-center justify-center">
+        <span class="display text-7xl md:text-8xl">VP</span>
+      </div>
+    </div>
+    <div class="absolute -bottom-4 -left-4 brutal-border brutal-shadow-sm bg-white px-4 py-2 font-bold rotate-[-6deg]">CGPA: 8.5/10</div>
+    <div class="absolute -top-4 -right-2 brutal-border brutal-shadow-sm bg-[var(--pink)] px-4 py-2 font-bold rotate-[6deg]">B.Tech CSE @ VIT</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="border-y-[3px] border-black bg-[var(--ink)] text-white py-3 overflow-hidden">
+  <div class="marquee-track display text-xl uppercase">
+    <span class="px-6">Python • React • Firebase • REST APIs • LangChain • Streamlit • TypeScript •</span>
+    <span class="px-6">Python • React • Firebase • REST APIs • LangChain • Streamlit • TypeScript •</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="max-w-6xl mx-auto px-6 py-24 reveal">
+  <h2 class="display text-4xl md:text-5xl mb-10">01 / About Me</h2>
+  <div class="grid md:grid-cols-3 gap-8">
+    <div class="md:col-span-2 brutal-border brutal-shadow bg-white p-8 brutal-card">
+      <p class="text-lg leading-relaxed">
+        I'm an entry-level Software Engineer with a solid foundation in web and backend development
+        using <strong>Python, React, and Firebase</strong>. I have hands-on experience designing and
+        deploying REST APIs, optimizing system performance, and automating data workflows. I enjoy
+        building responsive applications that enhance user engagement and reliability, and I'm currently
+        seeking to contribute to <strong>SaaS automation systems</strong> and streamline onboarding processes.
+      </p>
+      <p class="mt-4 text-lg leading-relaxed">
+        Outside of internships, I'm constantly experimenting with Generative AI — from prompt engineering
+        platforms to GAN-based medical image synthesis — and I love turning research ideas into working
+        full-stack products.
+      </p>
+    </div>
+    <div class="brutal-border brutal-shadow bg-[var(--green)] p-8 flex flex-col justify-center gap-6 brutal-card">
+      <div>
+        <p class="display text-4xl">2+</p>
+        <p class="font-semibold">Internships completed</p>
+      </div>
+      <div>
+        <p class="display text-4xl">4</p>
+        <p class="font-semibold">Major projects shipped</p>
+      </div>
+      <div>
+        <p class="display text-4xl">8.5</p>
+        <p class="font-semibold">CGPA out of 10</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="max-w-6xl mx-auto px-6 py-24 reveal">
+  <h2 class="display text-4xl md:text-5xl mb-10">02 / Skills</h2>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <div class="brutal-border brutal-shadow bg-white p-6 brutal-card">
+      <h3 class="display text-xl mb-4">Languages</h3>
+      <div class="flex flex-wrap gap-2">
+        <span class="tag bg-[var(--yellow)]">Python</span>
+        <span class="tag bg-[var(--yellow)]">C++</span>
+        <span class="tag bg-[var(--yellow)]">R</span>
+        <span class="tag bg-[var(--yellow)]">SQL</span>
+        <span class="tag bg-[var(--yellow)]">TypeScript</span>
+        <span class="tag bg-[var(--yellow)]">HTML/CSS</span>
+        <span class="tag bg-[var(--yellow)]">Node.js</span>
+      </div>
+    </div>
+
+    <div class="brutal-border brutal-shadow bg-white p-6 brutal-card">
+      <h3 class="display text-xl mb-4">Web &amp; Frontend</h3>
+      <div class="flex flex-wrap gap-2">
+        <span class="tag bg-[var(--blue)] text-white">React</span>
+        <span class="tag bg-[var(--blue)] text-white">Tailwind CSS</span>
+        <span class="tag bg-[var(--blue)] text-white">JavaScript</span>
+        <span class="tag bg-[var(--blue)] text-white">UI/UX Design</span>
+        <span class="tag bg-[var(--blue)] text-white">Framer Motion</span>
+      </div>
+    </div>
+
+    <div class="brutal-border brutal-shadow bg-white p-6 brutal-card">
+      <h3 class="display text-xl mb-4">Data &amp; Analysis</h3>
+      <div class="flex flex-wrap gap-2">
+        <span class="tag bg-[var(--pink)] text-white">Pandas</span>
+        <span class="tag bg-[var(--pink)] text-white">SQL</span>
+        <span class="tag bg-[var(--pink)] text-white">Tableau</span>
+        <span class="tag bg-[var(--pink)] text-white">PowerBI</span>
+      </div>
+    </div>
+
+    <div class="brutal-border brutal-shadow bg-white p-6 brutal-card">
+      <h3 class="display text-xl mb-4">AI / ML</h3>
+      <div class="flex flex-wrap gap-2">
+        <span class="tag bg-[var(--green)]">Machine Learning</span>
+        <span class="tag bg-[var(--green)]">Deep Learning</span>
+        <span class="tag bg-[var(--green)]">LLM APIs</span>
+        <span class="tag bg-[var(--green)]">LangChain</span>
+        <span class="tag bg-[var(--green)]">HuggingFace</span>
+      </div>
+    </div>
+
+    <div class="brutal-border brutal-shadow bg-white p-6 brutal-card">
+      <h3 class="display text-xl mb-4">Tools &amp; Platforms</h3>
+      <div class="flex flex-wrap gap-2">
+        <span class="tag bg-white">Streamlit</span>
+        <span class="tag bg-white">Git</span>
+        <span class="tag bg-white">Figma</span>
+        <span class="tag bg-white">REST APIs</span>
+        <span class="tag bg-white">Firebase</span>
+        <span class="tag bg-white">Workflow Engines</span>
+      </div>
+    </div>
+
+    <div class="brutal-border brutal-shadow p-6 flex flex-col items-center justify-center text-center" style="background:var(--ink); color:white;">
+      <p class="display text-2xl mb-2">Always Learning</p>
+      <p class="text-sm">GenAI, Automation Systems &amp; Backend Architecture</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="max-w-6xl mx-auto px-6 py-24 reveal">
+  <h2 class="display text-4xl md:text-5xl mb-10">03 / Experience</h2>
+  <div class="space-y-8">
+
+    <div class="brutal-border brutal-shadow bg-white p-8 brutal-card">
+      <div class="flex flex-wrap justify-between items-baseline gap-2 mb-2">
+        <h3 class="display text-2xl">Backend Development Intern</h3>
+        <span class="tag bg-[var(--yellow)]">Jun 2025 – Aug 2025</span>
+      </div>
+      <p class="font-semibold mb-4">Valsco Technology Pvt. Ltd. (Jurident) — Remote</p>
+      <ul class="list-disc list-inside space-y-2 text-[15px] leading-relaxed">
+        <li>Worked with Jurident, a legal-tech startup incubated at VITTBI, developing REST API endpoints using Node.js and Firebase to set up database schemas and automate data sync, enabling the team to launch new features on schedule.</li>
+        <li>Developed and maintained scalable backend systems using Firebase, improving service reliability and customer satisfaction.</li>
+        <li>Built secure and efficient server-side applications integrated with Flutter apps, enhancing data security and performance through automation systems.</li>
+        <li>Designed automated agent configuration pipelines using workflow engines and REST APIs to support app features and improve user interactions.</li>
+        <li>Collaborated closely with frontend and mobile teams and integrated Asana workflows for seamless backend integration.</li>
+      </ul>
+    </div>
+
+    <div class="brutal-border brutal-shadow bg-white p-8 brutal-card">
+      <div class="flex flex-wrap justify-between items-baseline gap-2 mb-2">
+        <h3 class="display text-2xl">Web Developer Intern</h3>
+        <span class="tag bg-[var(--green)]">Jan 2025 – Mar 2025</span>
+      </div>
+      <p class="font-semibold mb-4">Range of View Studios — Remote</p>
+      <ul class="list-disc list-inside space-y-2 text-[15px] leading-relaxed">
+        <li>Developed a fully functional website for a music production studio using React and Tailwind CSS, consuming REST APIs for dynamic content and delivering a modern online presence that attracted new client inquiries.</li>
+        <li>Implemented responsive layouts, interactive animations with Framer Motion, and smooth navigation, improving user engagement across devices.</li>
+        <li>Optimized performance for desktop and mobile, reducing load times and enhancing user experience.</li>
+        <li>Collaborated remotely with the client to gather requirements, apply feedback, and deploy the platform on schedule.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="max-w-6xl mx-auto px-6 py-24 reveal">
+  <h2 class="display text-4xl md:text-5xl mb-10">04 / Projects</h2>
+  <div class="grid md:grid-cols-2 gap-8">
+
+    <div class="brutal-border brutal-shadow bg-white p-8 brutal-card flex flex-col">
+      <span class="tag bg-[var(--pink)] text-white w-fit mb-4">Personal Project · Oct 2025–Present</span>
+      <h3 class="display text-2xl mb-3">Prompt Playground</h3>
+      <p class="text-[15px] leading-relaxed mb-4 flex-1">
+        An AI prompt evaluation platform to test and compare AI responses using prompt-engineering
+        techniques like ELI5, Chain-of-Thought, and Quick Learn. Includes a real-time prompt optimizer
+        (GPT-4o), a Streamlit dashboard visualizing scoring metrics (clarity, length, relevance,
+        reasoning depth), "Select Best" comparisons, and dynamic OpenAI token tracking.
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <span class="tag bg-white">Streamlit</span>
+        <span class="tag bg-white">OpenAI API</span>
+        <span class="tag bg-white">GPT-4o</span>
+        <span class="tag bg-white">Python</span>
+      </div>
+    </div>
+
+    <div class="brutal-border brutal-shadow bg-white p-8 brutal-card flex flex-col">
+      <span class="tag bg-[var(--blue)] text-white w-fit mb-4">Jun 2025 – Jul 2025</span>
+      <h3 class="display text-2xl mb-3">PDF Q&amp;A Bot</h3>
+      <p class="text-[15px] leading-relaxed mb-4 flex-1">
+        A full-stack GenAI web app that lets users upload PDFs, summarize content, ask questions, and
+        chat with documents. Uses LangChain and HuggingFace models for semantic search, contextual QA,
+        and summarization, with Firebase Authentication and persistent per-user chat history. Frontend
+        in Next.js, backend in FastAPI + Streamlit.
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <span class="tag bg-white">LangChain</span>
+        <span class="tag bg-white">Next.js</span>
+        <span class="tag bg-white">FastAPI</span>
+        <span class="tag bg-white">Firebase Auth</span>
+      </div>
+    </div>
+
+    <div class="brutal-border brutal-shadow bg-white p-8 brutal-card flex flex-col">
+      <span class="tag bg-[var(--green)] w-fit mb-4">Research Project</span>
+      <h3 class="display text-2xl mb-3">CAF-GAN: Clinically-Aware &amp; Fair GAN</h3>
+      <p class="text-[15px] leading-relaxed mb-4 flex-1">
+        A multi-objective GAN framework that generates realistic, fair, and clinically valid synthetic
+        medical images. Integrates fairness loss and clinical plausibility loss using pre-trained
+        diagnostic and segmentation models to reduce demographic bias and ensure anatomical correctness —
+        achieving improved diagnostic performance on the MIMIC-CXR dataset.
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <span class="tag bg-white">GANs</span>
+        <span class="tag bg-white">Deep Learning</span>
+        <span class="tag bg-white">Medical Imaging</span>
+        <span class="tag bg-white">Python</span>
+      </div>
+    </div>
+
+    <div class="brutal-border brutal-shadow bg-white p-8 brutal-card flex flex-col">
+      <span class="tag bg-[var(--yellow)] w-fit mb-4">AI Tooling</span>
+      <h3 class="display text-2xl mb-3">Multifunctional NLP &amp; Image Generation Tool</h3>
+      <p class="text-[15px] leading-relaxed mb-4 flex-1">
+        A web interface integrating multiple AI tasks — text summarization, next-word prediction,
+        story generation, sentiment analysis, question answering, chatbot interaction, and image
+        generation — powered by HuggingFace Transformers for robust, multi-model AI features.
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <span class="tag bg-white">HuggingFace</span>
+        <span class="tag bg-white">Transformers</span>
+        <span class="tag bg-white">NLP</span>
+        <span class="tag bg-white">Python</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="max-w-6xl mx-auto px-6 py-24 reveal">
+  <h2 class="display text-4xl md:text-5xl mb-10">05 / Education &amp; Certifications</h2>
+  <div class="grid md:grid-cols-2 gap-8">
+
+    <div class="brutal-border brutal-shadow bg-white p-8 brutal-card">
+      <h3 class="display text-xl mb-4">Education</h3>
+      <div class="mb-6">
+        <div class="flex justify-between flex-wrap gap-2">
+          <p class="font-bold">Vellore Institute of Technology (VIT)</p>
+          <span class="tag bg-[var(--yellow)]">Jul 2022 – Present</span>
+        </div>
+        <p class="text-sm mt-1">B.Tech, Computer Science and Engineering — CGPA: <strong>8.5/10</strong></p>
+        <p class="text-sm mt-1 text-gray-600">Coursework: Data Structures &amp; Algorithms, Web Development, Database Systems, Data Analysis</p>
+      </div>
+      <div>
+        <div class="flex justify-between flex-wrap gap-2">
+          <p class="font-bold">FIITJEE International</p>
+          <span class="tag bg-[var(--green)]">Jun 2020 – May 2022</span>
+        </div>
+        <p class="text-sm mt-1">Andhra Pradesh Board of Intermediate Education — GPA: 9.7</p>
+      </div>
+    </div>
+
+    <div class="brutal-border brutal-shadow bg-white p-8 brutal-card">
+      <h3 class="display text-xl mb-4">Certifications</h3>
+      <ul class="space-y-3 text-[15px]">
+        <li class="flex justify-between gap-2 flex-wrap"><span>GenAI using WatsonX — IBM</span><span class="font-semibold">Jun 2025</span></li>
+        <li class="flex justify-between gap-2 flex-wrap"><span>ChatGPT Prompt Engineering for Developers — DeepLearning.AI</span><span class="font-semibold">Jun 2024</span></li>
+        <li class="flex justify-between gap-2 flex-wrap"><span>Python Certification — Lernx Digital Learning Platform</span><span class="font-semibold">Dec 2022</span></li>
+        <li class="flex justify-between gap-2 flex-wrap"><span>GenAI Training — Nacre Software Services</span><span class="font-semibold">2025</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- GITHUB ACTIVITY -->
+<section id="github" class="max-w-6xl mx-auto px-6 py-24 reveal">
+  <h2 class="display text-4xl md:text-5xl mb-10">06 / GitHub Activity</h2>
+  <div class="brutal-border brutal-shadow bg-white p-8 brutal-card">
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+      <p class="font-semibold">@PVSVASANTH2004</p>
+      <a href="https://github.com/PVSVASANTH2004" target="_blank" class="brutal-border brutal-shadow-sm bg-[var(--green)] px-4 py-2 font-bold brutal-card">View GitHub Profile</a>
+    </div>
+    <img src="https://ghchart.rshah.org/39FF88/PVSVASANTH2004" alt="Vasanth's GitHub contribution graph" class="w-full brutal-border" />
+    <div class="mt-6">
+      <img src="https://github-readme-stats.vercel.app/api?username=PVSVASANTH2004&show_icons=true&theme=default&hide_border=true&bg_color=FAFAF7" alt="GitHub stats" class="w-full md:w-1/2 brutal-border" />
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="max-w-6xl mx-auto px-6 py-24 reveal">
+  <div class="brutal-border brutal-shadow bg-[var(--ink)] text-white p-10 md:p-16 text-center">
+    <h2 class="display text-4xl md:text-6xl mb-6">Let's build something <span style="color:var(--yellow)">great</span>.</h2>
+    <p class="max-w-xl mx-auto mb-8 text-lg">
+      I'm open to software engineering roles, internships, and collaborations on AI/automation projects.
+      Reach out — I'd love to hear from you.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="mailto:ponukumativasanth@gmail.com" class="brutal-border brutal-shadow-sm bg-[var(--yellow)] text-black px-6 py-3 font-bold brutal-card">ponukumativasanth@gmail.com</a>
+      <a href="tel:+919491366210" class="brutal-border brutal-shadow-sm bg-white text-black px-6 py-3 font-bold brutal-card">+91 94913 66210</a>
+      <a href="https://www.linkedin.com/in/vasanth-ponukumati-702238275" target="_blank" class="brutal-border brutal-shadow-sm bg-[var(--blue)] text-white px-6 py-3 font-bold brutal-card">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t-[3px] border-black py-6 text-center text-sm font-semibold">
+  © 2026 Vasanth Ponukumati. Built with React-style design — HTML, Tailwind &amp; a lot of coffee.
+</footer>
+
+<script>
+  // mobile menu
+  document.getElementById('menuBtn').addEventListener('click', () => {
+    const m = document.getElementById('mobileMenu');
+    m.classList.toggle('hidden');
+    m.classList.toggle('flex');
+  });
+  document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => {
+    const m = document.getElementById('mobileMenu');
+    m.classList.add('hidden'); m.classList.remove('flex');
+  }));
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // custom cursor
+  const cursor = document.getElementById('cursor');
+  window.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width='36px'; cursor.style.height='36px'; cursor.style.background='var(--yellow)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width='18px'; cursor.style.height='18px'; cursor.style.background='transparent'; });
+  });
+</script>
+
+</body>
+</html>
